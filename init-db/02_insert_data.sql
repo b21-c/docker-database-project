@@ -1,34 +1,29 @@
---Populate Users
-INSERT INTO Users (username, user_pw, user_role)
-VALUES 
-    ('alex_admin', 'Pass1234!', 'Admin'),
-    ('sarah_manager', 'Manager321#', 'Store Manager'),
-    ('john_clerk', 'ClerkStock88', 'Inventory Clerk'),
-    ('emily_clerk', 'SecurePass99!', 'Inventory Clerk');
+INSERT INTO users (username, password_hash, full_name, role) VALUES
+  ('rbitange', 'hashed_pw_1', 'Ron Bitange', 'manager'),
+  ('hsalman', 'hashed_pw_2', 'Huma Salman', 'employee'),
+  ('bchoi', 'hashed_pw_3', 'Brandon Choi', 'employee'),
+  ('ddaniel', 'hashed_pw_4', 'David Daniel', 'employee'),
+  ('smanjunath', 'hashed_pw_5', 'Samarth Manjunath', 'manager');
 
---Products Catalog
-INSERT INTO Products (upc_barcode, product_name, category, brand, unit_price, default_shelf_life_days)
-VALUES 
-    ('012345678901', 'Whole Milk 1 Gal', 'Dairy', 'FarmFresh', 3.99, 14),
-    ('012345678902', 'Organic Greek Yogurt 32oz', 'Dairy', 'GreekGoodness', 5.49, 30),
-    ('012345678903', 'Sourdough Bread', 'Bakery', 'ArtisanBake', 4.29, 7);
+INSERT INTO category (category_name, warning_days) VALUES
+  ('Dairy', 3),
+  ('Bakery', 2),
+  ('Snacks', 7);
 
---Populate Physical Inventory Batches
-INSERT INTO Inventory_Items (product_id, batch_number, expiration_date, quantity_in_stock, store_location, status)
-VALUES 
-    (1, 'BATCH-101', CURRENT_DATE + INTERVAL '3 days', 12, 'Dairy Cooler 1', 'Active'),
-    (1, 'BATCH-102', CURRENT_DATE + INTERVAL '12 days', 24, 'Backroom Refrigerator', 'Active'),
-    (2, 'BATCH-201', CURRENT_DATE + INTERVAL '2 days', 5, 'Dairy Cooler 2', 'Active'),
-    (3, 'BATCH-301', CURRENT_DATE - INTERVAL '1 day', 2, 'Bakery Shelf A', 'Expired');
+INSERT INTO product (product_name, category_id, quantity, shelf_location, expiration_date, unit_cost, added_by, date_added) VALUES
+  ('Whole Milk 1 Gal', 1, 24, 'Aisle 1 - Fridge A', '2026-11-13', 3.49, 2, '2026-11-06 08:00:00'),
+  ('Soy Milk', 1, 10, 'Aisle 1 - Fridge B', '2026-11-20', 2.99, 4, '2026-11-06 08:10:00'),
+  ('Chocolate Cake', 2, 4, 'Bakery Case', '2026-11-12', 15.00, 3, '2026-11-08 07:30:00'),
+  ('Croissants', 2, 12, 'Bakery Case', '2026-11-11', 1.50, 3, '2026-11-09 07:30:00'),
+  ('Chocolate Bar', 3, 40, 'Front Register', '2026-12-15', 1.25, 2, '2026-11-01 09:00:00');
 
---Populate Expiration Alerts (for items expiring soon)
-INSERT INTO Expiration_Alerts (inventory_id, days_until_expiration, alert_status, action_taken)
-VALUES 
-    (1, 3, 'Pending', NULL),
-    (3, 2, 'Action Taken', 'Discounted 50%'),
-    (4, -1, 'Acknowledged', 'Scheduled for disposal');
+INSERT INTO expiration_alert (product_id, alert_date, is_checked, checked_by) VALUES
+  (1, '2026-11-10', TRUE, 2),
+  (3, '2026-11-10', FALSE, NULL),
+  (4, '2026-11-09', FALSE, NULL);
 
---Populate an Expiration Log Report
-INSERT INTO Expiration_Reports (report_type, generated_by_user, total_items_flagged, total_waste_cost, notes)
-VALUES 
-    ('Daily Expiry Warning', 'manager_alex', 3, 8.58, 'Flagged sourdough bread past expiry and milk expiring in 3 days.');
+INSERT INTO discarded_product (product_id, quantity, reason, discarded_by, discard_date) VALUES
+  (4, 3, 'Expired', 3, '2026-11-09'),
+  (1, 2, 'Damaged carton', 4, '2026-11-08');
+  
+  

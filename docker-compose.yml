@@ -1,18 +1,17 @@
-version: "3.8"
-
 services:
   db:
     image: postgres:15
-    container_name: my_project_db
+    container_name: expiration_tracker_db
     environment:
-      POSTGRES_USER: student
-      POSTGRES_PASSWORD: student123
-      POSTGRES_DB: projectdb
+      POSTGRES_USER: group5
+      POSTGRES_PASSWORD: tracker2026
+      POSTGRES_DB: expiration_tracker
     ports:
       - "5432:5432"
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - tracker_data:/var/lib/postgresql/data
       - ./init-db:/docker-entrypoint-initdb.d
 
 volumes:
-  db_data:
+  tracker_data:
+  
